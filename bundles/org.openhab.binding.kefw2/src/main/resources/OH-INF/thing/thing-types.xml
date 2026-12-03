@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thing:thing-descriptions bindingId="kefw2"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+	xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
+
+	<thing-type id="speaker">
+		<label>KEF W2 Speaker</label>
+		<description>A KEF speaker on the W2 platform (LSX II, LS50 Wireless II, LS60 Wireless)</description>
+		<semantic-equipment-tag>Speaker</semantic-equipment-tag>
+
+		<channels>
+			<channel id="power" typeId="system.power"/>
+			<channel id="source" typeId="source"/>
+			<channel id="volume" typeId="system.volume"/>
+			<channel id="mute" typeId="system.mute"/>
+			<channel id="control" typeId="system.media-control"/>
+			<channel id="title" typeId="system.media-title"/>
+			<channel id="artist" typeId="system.media-artist"/>
+			<channel id="album" typeId="album"/>
+			<channel id="cover" typeId="cover"/>
+		</channels>
+
+		<representation-property>macAddress</representation-property>
+
+		<config-description>
+			<parameter name="hostname" type="text" required="true">
+				<context>network-address</context>
+				<label>Hostname</label>
+				<description>Hostname or IP address of the speaker</description>
+			</parameter>
+			<parameter name="refreshInterval" type="integer" unit="s" min="1">
+				<label>Refresh Interval</label>
+				<description>Interval in seconds for a full refresh. Changes are pushed by the speaker immediately.</description>
+				<default>60</default>
+				<advanced>true</advanced>
+			</parameter>
+		</config-description>
+	</thing-type>
+
+	<channel-type id="source">
+		<item-type>String</item-type>
+		<label>Source</label>
+		<description>Selected input source</description>
+		<tags>
+			<tag>Control</tag>
+			<tag>MediaControl</tag>
+		</tags>
+		<state>
+			<options>
+				<option value="wifi">Wi-Fi</option>
+				<option value="bluetooth">Bluetooth</option>
+				<option value="tv">TV (HDMI eARC)</option>
+				<option value="optical">Optical</option>
+				<option value="coaxial">Coaxial</option>
+				<option value="analog">Analog</option>
+				<option value="usb">USB</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="album">
+		<item-type>String</item-type>
+		<label>Album</label>
+		<description>Album of the currently playing track</description>
+		<tags>
+			<tag>Status</tag>
+			<tag>Info</tag>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="cover" advanced="true">
+		<item-type>Image</item-type>
+		<label>Cover Art</label>
+		<description>Cover art of the currently playing track</description>
+		<state readOnly="true"/>
+	</channel-type>
+</thing:thing-descriptions>

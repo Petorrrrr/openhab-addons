@@ -228,6 +228,7 @@
     <module>org.openhab.binding.jellyfin</module>
     <module>org.openhab.binding.kaleidescape</module>
     <module>org.openhab.binding.keba</module>
+    <module>org.openhab.binding.kefw2</module>
     <module>org.openhab.binding.km200</module>
     <module>org.openhab.binding.knx</module>
     <module>org.openhab.binding.kodi</module>
